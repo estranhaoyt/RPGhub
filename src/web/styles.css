@@ -1,0 +1,21 @@
+/* Design system editorial/atlas. Sem recursos externos: a aplicação funciona offline. */
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/pages.css';
+@import './styles/table.css';
+@import './styles/atelier.css';
+@import './styles/interior.css';
+@import './styles/appearance.css';
+@import './styles/theme-polish.css';
+@import './styles/theme-gallery.css';
+@import './styles/chat-theme-visibility.css';
+@import './styles/table-theme-harmony.css';
+@import './styles/table-theme-controls.css';
+@import './styles/themes-final.css';
+@import './styles/full-text.css';
+@import './styles/skin.css';
+@import './styles/effects.css';
+@import './styles/round7.css';
+@import './styles/mapmaker.css';
+@import './styles/round9.css';
+@import './styles/charmaker.css';

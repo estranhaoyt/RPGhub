@@ -1,0 +1,778 @@
+/*
+ * Atlas appearance 2.0
+ * Tema claro/escuro com a mesma escala semântica e cores do utilizador aplicadas
+ * a todo o espaço de trabalho. O Launcher/home não entra nestes seletores.
+ */
+.app:not(:has(.atelier-home)) {
+  --user-secondary-display: var(--user-secondary);
+  --accent: var(--user-accent);
+  --accent-ink: var(--user-accent-ink);
+  --all: var(--user-secondary);
+  --all-soft: color-mix(in srgb, var(--user-secondary) 15%, transparent);
+  --kind: var(--user-accent);
+  --kind-soft: color-mix(in srgb, var(--user-accent) 13%, transparent);
+  --focus: color-mix(in srgb, var(--user-accent) 72%, #6fa9c2);
+  --work-copper: var(--user-accent);
+  --work-copper-soft: color-mix(in srgb, var(--user-accent) 13%, var(--work-paper));
+  --work-shadow: 0 16px 44px rgb(20 32 25 / .10);
+}
+
+.app.kind-system:not(:has(.atelier-home)) {
+  --kind: var(--user-secondary);
+  --kind-soft: color-mix(in srgb, var(--user-secondary) 14%, transparent);
+}
+
+.app:not(:has(.atelier-home))[data-theme="light"] {
+  color-scheme: light;
+  --bg: #efeee8;
+  --surface: #fbfaf6;
+  --surface-2: #f3f1e9;
+  --surface-3: #e8e6dc;
+  --line: #d8d8ce;
+  --ink: #26372f;
+  --muted: #718078;
+  --danger: #b94c42;
+  --danger-soft: rgb(185 76 66 / .11);
+  --warn: #a77532;
+  --warn-soft: rgb(167 117 50 / .12);
+  --ok: #4e8164;
+  --ok-soft: rgb(78 129 100 / .12);
+  --gm: #8768a9;
+  --gm-soft: rgb(135 104 169 / .11);
+  --gm-line: rgb(135 104 169 / .28);
+  --work-bg: #efeee8;
+  --work-paper: #fbfaf6;
+  --work-paper-2: #f3f1e9;
+  --work-edge: #d8d8ce;
+  --work-ink: #26372f;
+  --work-muted: #718078;
+  --work-forest: #203b32;
+  --work-forest-2: #29483d;
+  --topbar-main-bg: #203b32;
+  --topbar-nav-bg: #fbfaf6;
+  --topbar-nav-ink: #34483d;
+  --topbar-rule: #d7d9ce;
+}
+
+.app:not(:has(.atelier-home))[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101713;
+  --surface: #19231d;
+  --surface-2: #222e27;
+  --surface-3: #2c3b32;
+  --line: #3a4b40;
+  --ink: #edf2ed;
+  --muted: #a5b3a8;
+  --danger: #f08a80;
+  --danger-soft: rgb(240 138 128 / .13);
+  --warn: #e8b96e;
+  --warn-soft: rgb(232 185 110 / .13);
+  --ok: #8dcc9e;
+  --ok-soft: rgb(141 204 158 / .13);
+  --gm: #c4a5e7;
+  --gm-soft: rgb(196 165 231 / .14);
+  --gm-line: rgb(196 165 231 / .32);
+  --focus: color-mix(in srgb, var(--user-accent) 70%, #c3d9e8);
+  --work-bg: #101713;
+  --work-paper: #19231d;
+  --work-paper-2: #222e27;
+  --work-edge: #3a4b40;
+  --work-ink: #edf2ed;
+  --work-muted: #a5b3a8;
+  --work-forest: #111d17;
+  --work-forest-2: #1b2b22;
+  --work-copper-soft: color-mix(in srgb, var(--user-accent) 17%, #19231d);
+  --work-blue: #91b8c5;
+  --work-blue-soft: #263b3e;
+  --topbar-main-bg: #111d17;
+  --topbar-nav-bg: #18231d;
+  --topbar-nav-ink: #e4ece5;
+  --topbar-rule: #34473b;
+  --work-shadow: 0 20px 50px rgb(0 0 0 / .24);
+}
+
+/* -------------------------------------------------------------------------
+   Barra superior nova: faixa de identidade + faixa de contexto/navegação.
+   A barra deixa de ser um flex-row comprimido e passa a ser um cabeçalho
+   de aplicação com duas zonas claramente separadas.
+   ------------------------------------------------------------------------- */
+.app:not(:has(.atelier-home)) .topbar {
+  position: relative;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: 66px 46px;
+  height: 112px;
+  min-height: 112px;
+  gap: 0;
+  padding: 0 26px;
+  overflow: visible;
+  color: #f4f4ed;
+  background: var(--topbar-main-bg);
+  border: 0;
+  border-bottom: 1px solid var(--topbar-rule);
+  box-shadow: 0 7px 24px rgb(18 30 23 / .12);
+}
+.app:not(:has(.atelier-home)) .topbar::after { display: none; }
+.app:not(:has(.atelier-home)) .topbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  border-bottom: 1px solid rgb(235 242 233 / .12);
+}
+.app:not(:has(.atelier-home)) .topbar-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+.app:not(:has(.atelier-home)) .brand {
+  gap: 11px;
+  min-width: 0;
+  margin: 0;
+}
+.app:not(:has(.atelier-home)) .brand-mark {
+  width: 39px;
+  height: 39px;
+  color: var(--user-accent-ink);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--user-accent) 74%, white), var(--user-accent));
+  border: 1px solid color-mix(in srgb, var(--user-accent) 58%, white);
+  border-radius: 11px 4px 11px 4px;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--user-accent) 24%, transparent);
+}
+.app:not(:has(.atelier-home)) .brand-text strong {
+  max-width: 25ch;
+  color: #f7f4e9;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: -.025em;
+}
+.app:not(:has(.atelier-home)) .brand-text span {
+  color: #a8b9ac;
+  font-size: .58rem;
+  letter-spacing: .17em;
+}
+.app:not(:has(.atelier-home)) .topbar-leading {
+  padding-left: 17px;
+  border-left: 1px solid rgb(235 242 233 / .18);
+}
+.app:not(:has(.atelier-home)) .back-btn {
+  height: 35px;
+  padding: 0 12px;
+  margin: 0;
+  color: #e5ece4;
+  background: rgb(255 255 255 / .055);
+  border: 1px solid rgb(235 242 233 / .2);
+  border-radius: 7px;
+  font-size: .73rem;
+}
+.app:not(:has(.atelier-home)) .back-btn:hover {
+  color: white;
+  background: rgb(255 255 255 / .11);
+  border-color: rgb(235 242 233 / .36);
+}
+.app:not(:has(.atelier-home)) .topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+  margin-left: auto;
+}
+.app:not(:has(.atelier-home)) .topbar-navigation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  color: var(--topbar-nav-ink);
+}
+.app:not(:has(.atelier-home)) .topbar-context {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 2px;
+  max-width: min(26vw, 270px);
+  min-width: 130px;
+  padding: 0 2px 0 0;
+  border: 0;
+  line-height: 1.2;
+}
+.app:not(:has(.atelier-home)) .topbar-context span {
+  color: #8f9e92;
+  font-size: .52rem;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+.app:not(:has(.atelier-home)) .topbar-context strong {
+  overflow: hidden;
+  color: var(--topbar-nav-ink);
+  font-family: var(--font-display);
+  font-size: .91rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app:not(:has(.atelier-home)) .topbar-nav-divider {
+  align-self: center;
+  width: 1px;
+  height: 23px;
+  background: var(--topbar-rule);
+}
+.app:not(:has(.atelier-home)) .menus {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  height: 100%;
+  gap: 5px;
+  min-width: 0;
+}
+.app:not(:has(.atelier-home)) .menu { position: relative; display: flex; align-items: center; }
+.app:not(:has(.atelier-home)) .menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  color: var(--topbar-nav-ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .01em;
+}
+.app:not(:has(.atelier-home)) .menu-btn .caret { opacity: .5; }
+.app:not(:has(.atelier-home)) .menu-btn:hover,
+.app:not(:has(.atelier-home)) .menu.open .menu-btn {
+  color: var(--user-accent);
+  background: color-mix(in srgb, var(--user-accent) 9%, var(--topbar-nav-bg));
+  border-color: color-mix(in srgb, var(--user-accent) 28%, var(--topbar-rule));
+}
+.app:not(:has(.atelier-home)) .menu.neutral.open .menu-btn::after,
+.app:not(:has(.atelier-home)) .menu.neutral .menu-btn:hover::after { background: var(--user-accent); }
+.app:not(:has(.atelier-home)) .menu.all .menu-btn { color: var(--user-secondary); }
+.app:not(:has(.atelier-home)) .menu.gm .menu-btn { color: var(--gm); }
+.app:not(:has(.atelier-home)) .menu.all.open .menu-btn,
+.app:not(:has(.atelier-home)) .menu.all .menu-btn:hover {
+  color: var(--user-secondary);
+  background: color-mix(in srgb, var(--user-secondary) 10%, var(--topbar-nav-bg));
+  border-color: color-mix(in srgb, var(--user-secondary) 30%, var(--topbar-rule));
+}
+.app:not(:has(.atelier-home)) .menu.gm.open .menu-btn,
+.app:not(:has(.atelier-home)) .menu.gm .menu-btn:hover {
+  color: var(--gm);
+  background: var(--gm-soft);
+  border-color: var(--gm-line);
+}
+.app:not(:has(.atelier-home)) .dropdown {
+  top: calc(100% + 7px);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 18px 45px rgb(0 0 0 / .2);
+}
+.app:not(:has(.atelier-home)) .menu-item { color: var(--ink); }
+.app:not(:has(.atelier-home)) .menu-item:hover:not(:disabled) { background: var(--surface-2); }
+.app:not(:has(.atelier-home)) .menu-item.active { color: var(--user-accent); }
+.app:not(:has(.atelier-home)) .menu-group.all .group-title { color: var(--user-secondary); }
+.app:not(:has(.atelier-home)) .menu-group.all .menu-item:hover:not(:disabled) { background: color-mix(in srgb, var(--user-secondary) 12%, var(--surface)); }
+.app:not(:has(.atelier-home)) .topbar-navigation-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: #87988b;
+  font-size: .53rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+.app:not(:has(.atelier-home)) .topbar-live-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--user-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--user-accent) 15%, transparent);
+}
+
+/* Tema button/painel: mostra a cor activa imediatamente, sem esconder o modo. */
+.app:not(:has(.atelier-home)) .theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  color: #eef3eb;
+  background: rgb(255 255 255 / .055);
+  border: 1px solid rgb(235 242 233 / .2);
+  border-radius: 7px;
+  font-size: .68rem;
+  font-weight: 800;
+}
+.app:not(:has(.atelier-home)) .theme-trigger:hover,
+.app:not(:has(.atelier-home)) .theme-control.open .theme-trigger {
+  color: white;
+  background: rgb(255 255 255 / .12);
+  border-color: rgb(235 242 233 / .42);
+}
+.theme-trigger-icon { display: inline-grid; place-items: center; color: #e4c58e; }
+.theme-trigger-mode { color: #a9b8ac; font-size: .61rem; font-weight: 700; }
+.theme-accent-chip {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgb(255 255 255 / .7);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .18);
+}
+.app:not(:has(.atelier-home)) .theme-popover {
+  top: calc(100% + 10px);
+  width: 320px;
+  padding: 17px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 24px 65px rgb(0 0 0 / .28);
+}
+.app:not(:has(.atelier-home)) .theme-popover-head { border-bottom-color: var(--line); }
+.app:not(:has(.atelier-home)) .theme-popover-head strong { color: var(--ink); }
+.app:not(:has(.atelier-home)) .theme-popover-head small,
+.app:not(:has(.atelier-home)) .theme-label-row small { color: var(--muted); }
+.app:not(:has(.atelier-home)) .theme-mode-block { border-bottom-color: var(--line); }
+.app:not(:has(.atelier-home)) .theme-mode-options button,
+.app:not(:has(.atelier-home)) .theme-color-field {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+.app:not(:has(.atelier-home)) .theme-mode-options button.selected {
+  color: var(--user-accent);
+  background: color-mix(in srgb, var(--user-accent) 13%, var(--surface));
+  border-color: var(--user-accent);
+  box-shadow: inset 0 0 0 1px var(--user-accent);
+}
+.app:not(:has(.atelier-home)) .theme-color-field > span { color: var(--ink); }
+.app:not(:has(.atelier-home)) .theme-color-field input[type="color"] { background: var(--surface); }
+.app:not(:has(.atelier-home)) .theme-reset { color: var(--muted); border-bottom-color: var(--line); }
+.app:not(:has(.atelier-home)) .theme-reset:hover { color: var(--user-accent); border-color: var(--user-accent); }
+
+/* -------------------------------------------------------------------------
+   Cor escolhida: todos os elementos interactivos usam o mesmo token, em vez
+   de depender de uma pequena lista de tons terracota pré-definidos.
+   ------------------------------------------------------------------------- */
+.app:not(:has(.atelier-home)) .btn.primary {
+  color: var(--user-accent-ink);
+  background: var(--user-accent);
+  border-color: var(--user-accent);
+  box-shadow: 0 5px 15px color-mix(in srgb, var(--user-accent) 22%, transparent);
+}
+.app:not(:has(.atelier-home)) .btn.primary:hover:not(:disabled) {
+  color: var(--user-accent-ink);
+  background: color-mix(in srgb, var(--user-accent) 86%, white);
+  border-color: color-mix(in srgb, var(--user-accent) 86%, white);
+}
+.app:not(:has(.atelier-home)) .brand-mark { --kind: var(--user-accent); }
+.app:not(:has(.atelier-home)) .pane::before { background: linear-gradient(90deg, var(--user-accent), color-mix(in srgb, var(--user-accent) 48%, white)); }
+.app:not(:has(.atelier-home)) .sidebar-link.active {
+  color: var(--user-accent);
+  background: color-mix(in srgb, var(--user-accent) 11%, var(--work-forest));
+  border-left-color: var(--user-accent);
+}
+.app:not(:has(.atelier-home)) .sidebar-link.active .sidebar-link-icon { color: var(--user-accent); }
+.app:not(:has(.atelier-home)) .field-check input[type="checkbox"],
+.app:not(:has(.atelier-home)) input[type="checkbox"] { accent-color: var(--user-accent); }
+.app:not(:has(.atelier-home)) .item-btn.active {
+  color: var(--user-accent);
+  background: color-mix(in srgb, var(--user-accent) 10%, var(--work-paper));
+  border-left-color: var(--user-accent);
+}
+.app:not(:has(.atelier-home)) .segmented button[aria-pressed="true"] { color: var(--user-accent); background: var(--kind-soft); }
+.app:not(:has(.atelier-home)) .search-results button:hover { background: var(--kind-soft); }
+.app:not(:has(.atelier-home)) .menu.neutral.open .menu-btn::after,
+.app:not(:has(.atelier-home)) .menu.neutral .menu-btn:hover::after { background: var(--user-accent); }
+
+/* -------------------------------------------------------------------------
+   Superfícies do editor. Corrige os valores claros fixos do tema anterior e
+   dá ao dark mode uma paleta de carvão/verde, em vez de inverter cores ao acaso.
+   ------------------------------------------------------------------------- */
+.app:not(:has(.atelier-home))[data-theme="light"] .workspace-sidebar {
+  color: #e9eee8;
+  background: linear-gradient(180deg, #203b32, #1a3028);
+  border-right-color: #365346;
+}
+.app:not(:has(.atelier-home))[data-theme="light"] .page {
+  color: #26372f;
+  background: radial-gradient(ellipse at 85% 0%, rgb(182 164 126 / .10), transparent 42%), var(--work-bg);
+}
+.app:not(:has(.atelier-home))[data-theme="light"] .page-head { background: #fbfaf6; border-bottom-color: var(--line); }
+.app:not(:has(.atelier-home))[data-theme="light"] .page-scroll { background-color: var(--work-bg); }
+.app:not(:has(.atelier-home))[data-theme="light"] .pane,
+.app:not(:has(.atelier-home))[data-theme="light"] .detail { color: var(--ink); background: var(--work-paper); border-color: var(--line); }
+.app:not(:has(.atelier-home))[data-theme="light"] .pane h2,
+.app:not(:has(.atelier-home))[data-theme="light"] .detail-head h3,
+.app:not(:has(.atelier-home))[data-theme="light"] .list-pane h2 { color: var(--ink); }
+.app:not(:has(.atelier-home))[data-theme="light"] .list-pane { color: var(--ink); background: var(--work-paper-2); border-color: var(--line); }
+.app:not(:has(.atelier-home))[data-theme="light"] .items,
+.app:not(:has(.atelier-home))[data-theme="light"] .table { background: var(--work-paper); border-color: var(--line); }
+.app:not(:has(.atelier-home))[data-theme="light"] .item-btn { color: var(--ink); }
+.app:not(:has(.atelier-home))[data-theme="light"] .item-btn:hover { background: var(--work-paper-2); }
+.app:not(:has(.atelier-home))[data-theme="light"] .table th { color: var(--muted); background: var(--work-paper-2); border-color: var(--line); }
+.app:not(:has(.atelier-home))[data-theme="light"] .table td { color: var(--ink); border-color: var(--line); }
+.app:not(:has(.atelier-home))[data-theme="light"] .link-panel,
+.app:not(:has(.atelier-home))[data-theme="light"] .field-check { color: var(--ink); background: var(--work-paper-2); border-color: var(--line); }
+
+.app:not(:has(.atelier-home))[data-theme="dark"] .workspace-sidebar {
+  color: #e7eee8;
+  background: linear-gradient(180deg, #17231c 0%, #111a15 100%);
+  border-right: 1px solid #34483b;
+  box-shadow: 9px 0 28px rgb(0 0 0 / .16);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-context { border-bottom-color: #34483b; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-context-mark {
+  color: var(--user-accent-ink);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--user-accent) 70%, white), var(--user-accent));
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-kicker,
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-section-title,
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-group-label { color: #91a498; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-context strong,
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-footer strong { color: #edf2ed; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-link { color: #b7c4ba; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-link:hover:not(:disabled) { color: #f4f5f0; background: #26352c; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-link.active {
+  color: var(--user-accent);
+  background: color-mix(in srgb, var(--user-accent) 13%, #17231c);
+  border-left-color: var(--user-accent);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-link.active .sidebar-link-icon { color: var(--user-accent); }
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-footer { color: #b7c4ba; background: #17231c; border-color: #34483b; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-footer span:not(.sidebar-save-dot) { color: #91a498; }
+
+.app:not(:has(.atelier-home))[data-theme="dark"] .page {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 84% 0%, color-mix(in srgb, var(--user-accent) 8%, transparent), transparent 42%), #101713;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .page-head {
+  color: var(--ink);
+  background: #18231d;
+  border-bottom: 1px solid #35473c;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .15);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .crumbs h1,
+.app:not(:has(.atelier-home))[data-theme="dark"] .pane h2,
+.app:not(:has(.atelier-home))[data-theme="dark"] .detail-head h3,
+.app:not(:has(.atelier-home))[data-theme="dark"] .list-pane h2 { color: #e8eee8; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .page-scroll {
+  color: #e4ebe5;
+  background-color: #101713;
+  background-image: linear-gradient(rgb(160 181 165 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(160 181 165 / .035) 1px, transparent 1px);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .pane,
+.app:not(:has(.atelier-home))[data-theme="dark"] .detail {
+  color: #e5ece6;
+  background: #19231d;
+  border-color: #35473c;
+  box-shadow: 0 18px 42px rgb(0 0 0 / .19);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .pane h2,
+.app:not(:has(.atelier-home))[data-theme="dark"] .detail-head { border-bottom-color: #35473c; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .field label,
+.app:not(:has(.atelier-home))[data-theme="dark"] .field .label,
+.app:not(:has(.atelier-home))[data-theme="dark"] .detail > .field > label { color: #c5d0c7; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .field .help,
+.app:not(:has(.atelier-home))[data-theme="dark"] .list-pane .help,
+.app:not(:has(.atelier-home))[data-theme="dark"] .detail .empty { color: #9caca0; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .list-pane {
+  color: #e5ece6;
+  background: #17221c;
+  border-color: #35473c;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .items,
+.app:not(:has(.atelier-home))[data-theme="dark"] .table {
+  color: #e5ece6;
+  background: #19231d;
+  border-color: #35473c;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .item-btn { color: #c5d0c7; border-bottom-color: #2d3c33; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .item-btn:hover { background: #223129; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .item-btn.active {
+  color: var(--user-accent);
+  background: color-mix(in srgb, var(--user-accent) 13%, #19231d);
+  border-color: color-mix(in srgb, var(--user-accent) 24%, #35473c);
+  border-left-color: var(--user-accent);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .table th {
+  color: #aebdb1;
+  background: #202e26;
+  border-color: #35473c;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .table td { color: #d2ddd4; border-color: #2d3c33; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .link-panel,
+.app:not(:has(.atelier-home))[data-theme="dark"] .field-check {
+  color: #e0e9e1;
+  background: #202d25;
+  border-color: #3a4c40;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .field-check .check { color: #d5e0d7; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .issues-bar {
+  color: #dce5de;
+  background: #18231d;
+  border-top-color: #35473c;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .issues,
+.app:not(:has(.atelier-home))[data-theme="dark"] .issues button { color: #dce5de; border-color: #35473c; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .issues button:hover { background: #223129; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .raw {
+  color: #e4ece5;
+  background: #17221c;
+  border-color: #35473c;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .raw h2 { color: #e9efe9; border-color: #35473c; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .raw .raw-text {
+  color: #dfe8e0;
+  background: #0d1511;
+  border-color: #3a4c40;
+  caret-color: var(--user-accent);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .raw .raw-actions { border-top-color: #35473c; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .raw .raw-actions .btn:not(.primary) {
+  color: #dce6dd;
+  background: #25342b;
+  border-color: #405448;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] input:not([type="checkbox"]),
+.app:not(:has(.atelier-home))[data-theme="dark"] select,
+.app:not(:has(.atelier-home))[data-theme="dark"] textarea {
+  color: #e5ece6;
+  background-color: #111a15;
+  border-color: #3a4c40;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] input::placeholder,
+.app:not(:has(.atelier-home))[data-theme="dark"] textarea::placeholder { color: #819287; }
+.app:not(:has(.atelier-home))[data-theme="dark"] input:focus,
+.app:not(:has(.atelier-home))[data-theme="dark"] select:focus,
+.app:not(:has(.atelier-home))[data-theme="dark"] textarea:focus {
+  border-color: var(--user-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--user-accent) 19%, transparent);
+  background-color: #152019;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .btn {
+  color: #dfe7e0;
+  background: #26352c;
+  border-color: #405448;
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .btn:hover:not(:disabled) { color: #fff; background: #304238; border-color: #536b5c; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .btn.primary {
+  color: var(--user-accent-ink);
+  background: var(--user-accent);
+  border-color: var(--user-accent);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .btn.primary:hover:not(:disabled) {
+  color: var(--user-accent-ink);
+  background: color-mix(in srgb, var(--user-accent) 84%, white);
+  border-color: color-mix(in srgb, var(--user-accent) 84%, white);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .btn.danger { color: #ff9a90; background: #2c211f; border-color: #6b403a; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .audience-tag { color: #a5d6b3; background: #20352a; }
+.app:not(:has(.atelier-home))[data-theme="dark"] .audience-tag.gm { color: #d4b9ed; background: #30263b; }
+
+/* A mesa mantém o mapa como palco, mas todos os painéis respeitam o tema e
+   as duas cores escolhidas. Os mapas/imagens e a lógica dos tokens não mudam. */
+.app:not(:has(.atelier-home)) .stage {
+  --bg: #101713;
+  --surface: #18231d;
+  --surface-2: #223129;
+  --surface-3: #2c3c32;
+  --line: #3c5043;
+  --ink: #edf2eb;
+  --muted: #a4b3a7;
+  --accent: var(--user-accent);
+  --accent-ink: var(--user-accent-ink);
+  --all: var(--user-secondary);
+  --all-soft: color-mix(in srgb, var(--user-secondary) 16%, transparent);
+  --kind: var(--user-accent);
+  --kind-soft: color-mix(in srgb, var(--user-accent) 16%, transparent);
+  --gm: #c5a7e7;
+  --gm-soft: rgb(197 167 231 / .15);
+  --gm-line: rgb(197 167 231 / .34);
+}
+.app:not(:has(.atelier-home)) .stage .panel-surface,
+.app:not(:has(.atelier-home)) .stage .chat-dock,
+.app:not(:has(.atelier-home)) .stage .dice-tray,
+.app:not(:has(.atelier-home)) .stage .roster,
+.app:not(:has(.atelier-home)) .stage .scene-bar,
+.app:not(:has(.atelier-home)) .stage .tool-group,
+.app:not(:has(.atelier-home)) .stage .map-tools,
+.app:not(:has(.atelier-home)) .stage .scene-title {
+  color: #e8eee8;
+  background: rgb(18 29 23 / .94);
+  border-color: color-mix(in srgb, var(--user-accent) 23%, #46584a);
+  box-shadow: 0 16px 42px rgb(0 0 0 / .36), inset 0 1px 0 rgb(255 255 255 / .045);
+  backdrop-filter: blur(14px);
+}
+.app:not(:has(.atelier-home)) .stage .gm-panel {
+  color: #e7eee8;
+  background: rgb(20 29 24 / .98);
+  border-color: #435649;
+  box-shadow: 0 20px 55px rgb(0 0 0 / .42);
+}
+.app:not(:has(.atelier-home)) .stage .gm-panel > header { color: #edf2eb; border-bottom-color: #3a4c40; }
+.app:not(:has(.atelier-home)) .stage .dock-section { border-color: #3a4c40; }
+.app:not(:has(.atelier-home)) .stage .dock-section h3 { color: var(--user-secondary); }
+.app:not(:has(.atelier-home)) .stage .scene-pick,
+.app:not(:has(.atelier-home)) .stage .token-pick,
+.app:not(:has(.atelier-home)) .stage .tool-btn { color: #d7e1d9; }
+.app:not(:has(.atelier-home)) .stage .scene-pick:hover,
+.app:not(:has(.atelier-home)) .stage .token-pick:hover,
+.app:not(:has(.atelier-home)) .stage .tool-btn:hover { background: #293a30; }
+.app:not(:has(.atelier-home)) .stage .tool-btn.on {
+  color: var(--user-accent-ink);
+  background: var(--user-accent);
+}
+.app:not(:has(.atelier-home)) .stage .rail-btn { color: #c6a8e8; }
+.app:not(:has(.atelier-home)) .stage .rail-btn.on { color: #241a2d; background: #c6a8e8; }
+.app:not(:has(.atelier-home)) .stage .chat-toggle { color: #edf2eb; background: color-mix(in srgb, var(--user-accent) 13%, #152019); }
+.app:not(:has(.atelier-home)) .stage .chat-toggle > svg { color: var(--user-accent); }
+.app:not(:has(.atelier-home)) .stage .chat-input { background: #111b15; border-top-color: #34483b; }
+.app:not(:has(.atelier-home)) .stage .chat-input input { color: #eaf0e9; background: #1a2920; border-color: #405448; }
+.app:not(:has(.atelier-home)) .stage .chat-input .btn.primary { color: var(--user-accent-ink); background: var(--user-accent); border-color: var(--user-accent); }
+.app:not(:has(.atelier-home)) .stage .msg.from-gm { border-left-color: var(--user-accent); background: color-mix(in srgb, var(--user-accent) 10%, #18251d); }
+.app:not(:has(.atelier-home)) .stage .msg-head strong,
+.app:not(:has(.atelier-home)) .stage .roll-total,
+.app:not(:has(.atelier-home)) .stage .roll-banner-total { color: var(--user-accent); }
+.app:not(:has(.atelier-home)) .stage .roll-banner {
+  color: #f0f3ed;
+  background: rgb(13 21 16 / .96);
+  border-color: var(--user-accent);
+  box-shadow: 0 0 55px color-mix(in srgb, var(--user-accent) 22%, transparent);
+}
+.app:not(:has(.atelier-home)) .stage .roll-banner-total { text-shadow: 0 4px 24px color-mix(in srgb, var(--user-accent) 38%, transparent); }
+.app:not(:has(.atelier-home)) .stage .roster .online .avatar { border-color: var(--user-secondary); box-shadow: 0 0 10px color-mix(in srgb, var(--user-secondary) 38%, transparent); }
+.app:not(:has(.atelier-home)) .stage .scene-list li.on,
+.app:not(:has(.atelier-home)) .stage .token-list li.on { background: color-mix(in srgb, var(--user-accent) 13%, #17231c); }
+
+/* Responsividade da nova barra e do popover de aparência. */
+@media (max-width: 1100px) {
+  .app:not(:has(.atelier-home)) .topbar { padding-inline: 17px; }
+  .app:not(:has(.atelier-home)) .topbar-navigation-note { display: none; }
+  .app:not(:has(.atelier-home)) .topbar-context { max-width: 220px; }
+}
+@media (max-width: 820px) {
+  .app:not(:has(.atelier-home)) .topbar {
+    grid-template-rows: auto auto;
+    height: auto;
+    min-height: 0;
+    padding: 0 12px;
+  }
+  .app:not(:has(.atelier-home)) .topbar-main { min-height: 61px; gap: 8px; }
+  .app:not(:has(.atelier-home)) .topbar-identity { gap: 9px; }
+  .app:not(:has(.atelier-home)) .brand-mark { width: 34px; height: 34px; }
+  .app:not(:has(.atelier-home)) .brand-text strong { max-width: 17ch; font-size: .9rem; }
+  .app:not(:has(.atelier-home)) .topbar-leading { padding-left: 9px; }
+  .app:not(:has(.atelier-home)) .topbar-right { gap: 7px; }
+  .app:not(:has(.atelier-home)) .topbar-navigation { min-height: 43px; gap: 9px; overflow: hidden; }
+  .app:not(:has(.atelier-home)) .topbar-context { max-width: 150px; min-width: 90px; }
+  .app:not(:has(.atelier-home)) .topbar-nav-divider { height: 19px; }
+  .app:not(:has(.atelier-home)) .menus { overflow-x: auto; scrollbar-width: none; }
+  .app:not(:has(.atelier-home)) .menus::-webkit-scrollbar { display: none; }
+  .app:not(:has(.atelier-home)) .menu-btn { padding-inline: 9px; }
+  .app:not(:has(.atelier-home)) .topbar-right .state { display: none; }
+}
+@media (max-width: 600px) {
+  .app:not(:has(.atelier-home)) .topbar-main { flex-wrap: wrap; padding: 9px 0; }
+  .app:not(:has(.atelier-home)) .topbar-right { margin-left: auto; }
+  .app:not(:has(.atelier-home)) .topbar-navigation { min-height: 40px; }
+  .app:not(:has(.atelier-home)) .topbar-context { display: none; }
+  .app:not(:has(.atelier-home)) .topbar-nav-divider { display: none; }
+  .app:not(:has(.atelier-home)) .theme-trigger { min-height: 34px; padding-inline: 8px; }
+  .app:not(:has(.atelier-home)) .theme-trigger-mode { display: none; }
+  .app:not(:has(.atelier-home)) .theme-popover { position: fixed; top: 72px; right: 10px; width: min(320px, calc(100vw - 20px)); }
+  .app:not(:has(.atelier-home)) .access { gap: 7px; padding: 3px 7px; }
+  .app:not(:has(.atelier-home)) .access .switch span:last-child { display: none; }
+}
+
+/* Dados facetados e controlos secundários também usam a paleta escolhida. */
+.app:not(:has(.atelier-home)) .stage .die {
+  color: var(--user-accent-ink);
+  background: var(--user-accent);
+  border: 1px solid color-mix(in srgb, var(--user-accent) 68%, white);
+  filter: drop-shadow(0 5px 6px rgb(0 0 0 / .34));
+}
+.app:not(:has(.atelier-home)) .stage .die::before {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--user-accent) 56%, white),
+    var(--user-accent) 52%,
+    color-mix(in srgb, var(--user-secondary) 60%, #17231c));
+}
+.app:not(:has(.atelier-home)) .stage .die.d20 {
+  color: var(--user-secondary-ink);
+  background: var(--user-secondary);
+  border-color: color-mix(in srgb, var(--user-secondary) 70%, white);
+}
+.app:not(:has(.atelier-home)) .stage .die.d20::before {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--user-secondary) 55%, white),
+    var(--user-secondary) 52%,
+    color-mix(in srgb, var(--user-accent) 55%, #17231c));
+}
+.app:not(:has(.atelier-home)) .stage .stepper {
+  background: #17241c;
+  border-color: #405448;
+}
+.app:not(:has(.atelier-home)) .stage .stepper button {
+  color: #e3ebe4;
+  background: #293a30;
+}
+.app:not(:has(.atelier-home)) .stage .stepper button:hover:not(:disabled) {
+  color: var(--user-accent);
+  background: #35483b;
+}
+.app:not(:has(.atelier-home)) .stage .stepper span {
+  color: #e6eee7;
+  background: #18241d;
+  border-color: #405448;
+}
+.app:not(:has(.atelier-home)) .stage .secret-toggle {
+  color: #c9b5e1;
+  background: #2b2434;
+  border-color: #625174;
+}
+.app:not(:has(.atelier-home)) .stage .secret-toggle.on {
+  color: #241a2d;
+  background: #c6a8e8;
+  border-color: #d6c2ed;
+}
+.app:not(:has(.atelier-home)) .stage .gm-rail {
+  background: rgb(25 22 34 / .94);
+  border-color: #59496e;
+  box-shadow: 0 14px 34px rgb(0 0 0 / .38);
+}
+.app:not(:has(.atelier-home)) .stage .scene-tab.on {
+  color: var(--user-accent-ink);
+  background: var(--user-accent);
+}
+.app:not(:has(.atelier-home)) .stage .scene-tab.on > button[role="tab"] { color: var(--user-accent-ink); }
+.app:not(:has(.atelier-home)) .stage .data-grid div { color: #e1e9e2; background: #1b2a21; }
+.app:not(:has(.atelier-home)) .stage .badge { color: var(--user-accent-ink); background: var(--user-accent); }
+.app:not(:has(.atelier-home)) .stage .hits details { background: #19251e; border-color: #3a4c40; }
+.app:not(:has(.atelier-home)) .stage .hits summary { color: #e2ebe3; }
+.app:not(:has(.atelier-home)) .stage .entry-card,
+.app:not(:has(.atelier-home)) .stage .entry-card p { color: #b5c3b8; }
+
+.app.kind-campaign:not(:has(.atelier-home)) { --kind-ink: var(--user-accent-ink); }
+.app.kind-system:not(:has(.atelier-home)) { --kind-ink: var(--user-secondary-ink); }
+.app:not(:has(.atelier-home)) .topbar .brand-mark,
+.app:not(:has(.atelier-home)) .sidebar-context-mark {
+  color: var(--kind-ink, var(--user-accent-ink));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--kind) 68%, white), var(--kind));
+  border-color: color-mix(in srgb, var(--kind) 55%, white);
+}
+.app:not(:has(.atelier-home))[data-theme="dark"] .sidebar-context-mark {
+  color: var(--kind-ink, var(--user-accent-ink));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--kind) 68%, white), var(--kind));
+}
+@media (max-width: 900px) {
+  .app:not(:has(.atelier-home)) .menu-btn > span:not(.dot) { display: inline; }
+}

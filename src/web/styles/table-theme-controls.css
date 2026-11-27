@@ -1,0 +1,175 @@
+/* Controlos da mesa ligados ao tema ativo.
+   Corrige rótulos dos stepper, contraste dos dados e o trilho do mestre.
+   Apenas estilos; não altera componentes, estado ou backend. */
+
+.app:not(:has(.atelier-home))[data-theme] .stage {
+  --gm: var(--user-accent);
+  --gm-soft: color-mix(in srgb, var(--user-accent) 14%, var(--surface));
+  --gm-line: color-mix(in srgb, var(--user-accent) 34%, var(--line));
+  /* Face escurecida para manter texto branco legível mesmo com acentos claros. */
+  --dice-face: color-mix(in srgb, var(--user-accent) 46%, #17231c);
+}
+
+/* Contadores "Dados" e "Bónus": a etiqueta acompanha a cor principal escolhida. */
+.app:not(:has(.atelier-home))[data-theme] .stage .stepper {
+  padding: 3px;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px;
+  color: var(--ink) !important;
+  background: var(--surface-2) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .stepper button {
+  color: var(--ink) !important;
+  background: var(--surface-3) !important;
+  border-color: var(--line) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .stepper button:hover:not(:disabled) {
+  color: var(--user-accent-ink) !important;
+  background: var(--user-accent) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .stepper span {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .stepper small {
+  color: var(--user-accent) !important;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-shadow: none;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .stepper b {
+  color: var(--ink) !important;
+  font-weight: 800;
+}
+
+/* Dados: todas as faces, incluindo o D20, usam o mesmo tratamento e letras brancas. */
+.app:not(:has(.atelier-home))[data-theme] .stage .die,
+.app:not(:has(.atelier-home))[data-theme] .stage .die.d20 {
+  color: #fff !important;
+  background: var(--dice-face) !important;
+  border: 1px solid color-mix(in srgb, var(--user-accent) 72%, var(--line)) !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .58);
+  filter: drop-shadow(0 5px 7px color-mix(in srgb, var(--ink) 25%, transparent));
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .die::before,
+.app:not(:has(.atelier-home))[data-theme] .stage .die.d20::before {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--dice-face) 72%, white),
+    var(--dice-face) 58%,
+    color-mix(in srgb, var(--dice-face) 82%, var(--user-accent))) !important;
+}
+/* O rótulo da face fica independente da tecla de atalho: ambos são
+   posicionados absolutamente para não participarem da grelha do botão.
+   Assim, o kbd não empurra o nome do dado para fora do centro. */
+.app:not(:has(.atelier-home))[data-theme] .stage .die > span {
+  position: absolute !important;
+  inset: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+  z-index: 2;
+  color: #fff !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .62) !important;
+  pointer-events: none;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .die > kbd {
+  position: absolute !important;
+  right: 6px !important;
+  bottom: 4px !important;
+  left: auto !important;
+  top: auto !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 3;
+  color: #fff !important;
+  line-height: 1 !important;
+  text-align: right !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .62) !important;
+  opacity: .86;
+  font-weight: 800;
+  pointer-events: none;
+}
+/* O D4 é triangular: o seu centro visual fica ligeiramente abaixo do
+   centro geométrico da caixa. */
+.app:not(:has(.atelier-home))[data-theme] .stage .die.d4 > span {
+  transform: translateY(16.667%) !important;
+}
+
+/* Trilho de ferramentas do mestre: substitui a identidade violeta fixa pelo tema. */
+.app:not(:has(.atelier-home))[data-theme] .stage .gm-rail {
+  color: var(--ink) !important;
+  background: color-mix(in srgb, var(--surface) 96%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--user-accent) 36%, var(--line)) !important;
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--ink) 18%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(125%);
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .gm-rail-tag {
+  color: var(--user-accent) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .rail-btn {
+  color: var(--user-accent) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .rail-btn:hover:not(:disabled) {
+  color: var(--user-accent-ink) !important;
+  background: color-mix(in srgb, var(--user-accent) 16%, var(--surface-2)) !important;
+  border-color: color-mix(in srgb, var(--user-accent) 28%, var(--line)) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .rail-btn.on,
+.app:not(:has(.atelier-home))[data-theme] .stage .rail-btn[aria-pressed="true"] {
+  color: var(--user-accent-ink) !important;
+  background: var(--user-accent) !important;
+  border-color: var(--user-accent) !important;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--user-accent) 24%, transparent);
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .rail-tip {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow);
+}
+
+/* O painel que abre pelo trilho segue a mesma pele, em vez de manter roxo residual. */
+.app:not(:has(.atelier-home))[data-theme] .stage .gm-panel {
+  color: var(--ink) !important;
+  background: color-mix(in srgb, var(--surface) 97%, transparent) !important;
+  border-color: color-mix(in srgb, var(--user-accent) 30%, var(--line)) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .gm-panel > header {
+  color: var(--ink) !important;
+  border-bottom-color: var(--line) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .gm-panel > header h2 {
+  color: var(--ink) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .dock-section h3 {
+  color: var(--user-accent) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .gm-panel .audience-tag.gm {
+  color: var(--user-accent-ink) !important;
+  background: color-mix(in srgb, var(--user-accent) 18%, var(--surface-2)) !important;
+  border-color: color-mix(in srgb, var(--user-accent) 40%, var(--line)) !important;
+}
+
+/* O botão de rolagem privada mantém o mesmo tratamento temático. */
+.app:not(:has(.atelier-home))[data-theme] .stage .secret-toggle {
+  color: var(--ink) !important;
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+}
+.app:not(:has(.atelier-home))[data-theme] .stage .secret-toggle.on {
+  color: var(--user-accent-ink) !important;
+  background: var(--user-accent) !important;
+  border-color: var(--user-accent) !important;
+}

@@ -1,0 +1,7 @@
+name = "rpg-gestor-salas"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "ROOMS"
+id = "COLOCA_AQUI_O_ID_DO_KV"

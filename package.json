@@ -1,0 +1,104 @@
+{
+  "name": "rpg-gestor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gestor local e modular de campanhas de RPG com mesa virtual (VTT) ao vivo. Programa de desktop.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/server/main.ts --outDir dist-server",
+    "start": "node dist-server/main.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "desktop": "npm run build && electron . --no-sandbox",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:dir": "npm run build && electron-builder --dir"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.1.0",
+    "ag-psd": "^34.2.1",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "pdfjs-dist": "^6.5.438",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11"
+  },
+  "main": "electron/main.mjs",
+  "author": "RPG Gestor",
+  "build": {
+    "appId": "local.rpg.gestor",
+    "productName": "RPG Gestor",
+    "executableName": "RPG Gestor",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "dist-server/**",
+      "electron/**",
+      "!electron/**/*.test.mjs",
+      "package.json",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games"
+    },
+    "electronLanguages": [
+      "pt-PT",
+      "en-US"
+    ],
+    "compression": "maximum"
+  },
+  "rpgUpdates": {
+    "repo": "estranhaoyt/RPGhub"
+  }
+}

@@ -1,0 +1,243 @@
+/* Harmonia visual da mesa — identidade de cena e dados integrada em todos os temas.
+   Apenas apresentação: não altera ações, mensagens, rolagens, mapa ou estado. */
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--user-accent) 24%, var(--line));
+  border-radius: 15px;
+  color: var(--ink) !important;
+  background: color-mix(in srgb, var(--surface) 94%, transparent) !important;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--ink) 12%, transparent), inset 0 1px 0 color-mix(in srgb, white 45%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(125%);
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 37px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-tab > button[role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted) !important;
+  background: transparent !important;
+  font: 700 .76rem/1.1 var(--font-body);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-tab > button[role="tab"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+  transition: background .16s ease, box-shadow .16s ease;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-tab.on {
+  border-color: color-mix(in srgb, var(--user-accent) 44%, var(--line));
+  background: color-mix(in srgb, var(--user-accent) 11%, var(--surface-2)) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 32%, transparent), 0 2px 7px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-tab.on > button[role="tab"] {
+  color: var(--ink) !important;
+  font-weight: 850;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-tab.on > button[role="tab"]::before {
+  background: var(--user-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--user-accent) 16%, transparent);
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-tab:hover:not(.on) {
+  border-color: var(--line);
+  background: var(--surface-2) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-eye {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 8px !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-eye.live {
+  color: var(--user-secondary) !important;
+  background: color-mix(in srgb, var(--user-secondary) 11%, var(--surface)) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-eye:hover {
+  color: var(--user-accent) !important;
+  background: color-mix(in srgb, var(--user-accent) 10%, var(--surface-2)) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-add {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px dashed color-mix(in srgb, var(--user-accent) 40%, var(--line));
+  border-radius: 10px;
+  color: var(--user-accent) !important;
+  background: color-mix(in srgb, var(--user-accent) 6%, var(--surface)) !important;
+  cursor: pointer;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-add:hover {
+  border-style: solid;
+  color: var(--user-accent-ink) !important;
+  background: var(--user-accent) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-new {
+  width: 170px;
+  min-width: 0;
+  min-height: 35px;
+  padding: 0 10px;
+  border: 1px solid var(--line) !important;
+  border-radius: 9px;
+  color: var(--ink) !important;
+  background: var(--surface-2) !important;
+  font: 600 .76rem var(--font-body);
+}
+
+/* Identificação da cena para jogadores: combina a tipografia com os separadores do mestre. */
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 49px;
+  padding: 8px 15px 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--user-accent) 30%, var(--line)) !important;
+  border-left: 3px solid var(--user-accent) !important;
+  border-radius: 13px;
+  color: var(--ink) !important;
+  background: color-mix(in srgb, var(--surface) 95%, transparent) !important;
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--ink) 12%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(125%);
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-title-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px solid color-mix(in srgb, var(--user-accent) 26%, var(--line));
+  border-radius: 9px;
+  color: var(--user-accent) !important;
+  background: color-mix(in srgb, var(--user-accent) 10%, var(--surface-2));
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-title-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  text-align: left;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-title-copy small {
+  color: var(--muted) !important;
+  font: 800 .55rem/1 var(--font-body);
+  letter-spacing: .14em;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .scene-title-copy strong {
+  overflow: hidden;
+  max-width: min(34ch, 48vw);
+  color: var(--ink) !important;
+  font: 800 .9rem/1.15 var(--font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* D20 mantém o destaque de dado principal, mas usa a mesma cor-base do conjunto.
+   A cor secundária fica apenas no filete facetado, em vez de criar um botão de outra paleta. */
+.app:not(:has(.atelier-home))[data-theme] .stage .dice-tray {
+  border-color: color-mix(in srgb, var(--user-accent) 22%, var(--line)) !important;
+  background: color-mix(in srgb, var(--surface) 96%, transparent) !important;
+  box-shadow: 0 13px 32px color-mix(in srgb, var(--ink) 13%, transparent), inset 0 1px 0 color-mix(in srgb, white 38%, transparent) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die {
+  color: var(--user-accent-ink) !important;
+  background: var(--user-accent) !important;
+  border: 1px solid color-mix(in srgb, var(--user-accent) 76%, var(--line)) !important;
+  filter: drop-shadow(0 4px 5px color-mix(in srgb, var(--ink) 22%, transparent));
+  transition: transform .16s ease, filter .16s ease;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die::before {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--user-accent) 72%, white),
+    var(--user-accent) 56%,
+    color-mix(in srgb, var(--user-accent) 78%, var(--user-secondary))) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die::after {
+  background: linear-gradient(135deg, color-mix(in srgb, white 72%, var(--user-secondary)), transparent 62%);
+  opacity: .22;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die.d20 {
+  width: 50px;
+  height: 51px;
+  color: var(--user-accent-ink) !important;
+  background: var(--user-accent) !important;
+  border: 2px solid color-mix(in srgb, var(--user-secondary) 38%, var(--user-accent)) !important;
+  filter: drop-shadow(0 5px 7px color-mix(in srgb, var(--user-accent) 25%, transparent));
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die.d20::before {
+  inset: 2px;
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--user-accent) 68%, white),
+    var(--user-accent) 58%,
+    color-mix(in srgb, var(--user-accent) 68%, var(--user-secondary))) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die.d20::after {
+  inset: 8px 9px;
+  opacity: .2;
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die:hover {
+  filter: drop-shadow(0 8px 8px color-mix(in srgb, var(--user-accent) 28%, transparent));
+}
+
+.app:not(:has(.atelier-home))[data-theme] .stage .die kbd {
+  color: color-mix(in srgb, var(--user-accent-ink) 72%, transparent) !important;
+  text-shadow: none;
+}
+
+@media (max-width: 700px) {
+  .app:not(:has(.atelier-home))[data-theme] .stage .scene-bar { gap: 4px; padding: 5px; }
+  .app:not(:has(.atelier-home))[data-theme] .stage .scene-tab > button[role="tab"] { padding-inline: 8px; font-size: .72rem; }
+  .app:not(:has(.atelier-home))[data-theme] .stage .scene-title-copy strong { max-width: 42vw; }
+  .app:not(:has(.atelier-home))[data-theme] .stage .die.d20 { width: 47px; height: 48px; }
+}
