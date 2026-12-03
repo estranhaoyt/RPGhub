@@ -1,0 +1,147 @@
+/* Chat visibility fix for the two light palettes (Atlas and Maré).
+   Legacy table styles used permanent pale message text and dark stage variables,
+   so the conversation could lose contrast in light themes. Keep behavior intact. */
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage {
+  --bg: var(--app-theme-bg);
+  --surface: var(--app-theme-surface);
+  --surface-2: var(--app-theme-surface-2);
+  --surface-3: var(--app-theme-surface-3);
+  --line: var(--app-theme-line);
+  --ink: var(--app-theme-ink);
+  --muted: var(--app-theme-muted);
+  --gm: var(--app-theme-gm);
+  --gm-soft: var(--app-theme-gm-soft);
+  --gm-line: var(--app-theme-gm-line);
+}
+
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .hud-bottom-left,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .hud-bottom-left {
+  z-index: 40;
+  pointer-events: none;
+}
+
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-dock,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-dock {
+  display: grid !important;
+  width: min(360px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--ink) 18%, transparent) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  backdrop-filter: blur(14px);
+}
+
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-toggle,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-toggle {
+  min-height: 42px;
+  color: var(--ink) !important;
+  background: color-mix(in srgb, var(--user-accent) 9%, var(--surface-2)) !important;
+  border-bottom: 1px solid var(--line);
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-toggle:hover,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-toggle:hover {
+  background: color-mix(in srgb, var(--user-accent) 15%, var(--surface-2)) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-toggle :is(span, svg),
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-toggle :is(span, svg) {
+  color: var(--ink) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .messages,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .messages {
+  min-height: 90px;
+  max-height: min(38vh, 340px);
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  scrollbar-color: var(--line) transparent;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .msg,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .msg {
+  color: var(--ink) !important;
+  background: transparent;
+  border-color: transparent;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .msg p,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .msg p {
+  color: var(--ink) !important;
+  line-height: 1.45;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .msg-head strong,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .msg-head strong {
+  color: var(--user-secondary) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .msg-time,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .msg-time {
+  color: var(--muted) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .msg.from-gm,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .msg.from-gm {
+  background: color-mix(in srgb, var(--user-accent) 10%, var(--surface-2)) !important;
+  border-left: 3px solid var(--user-accent) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .msg.whisper,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .msg.whisper {
+  background: color-mix(in srgb, var(--gm) 10%, var(--surface-2)) !important;
+  border-left: 3px solid var(--gm) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .msg.roll,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .msg.roll {
+  background: color-mix(in srgb, var(--user-secondary) 7%, var(--surface-2)) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .roll-total,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .roll-total {
+  color: var(--user-accent) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .roll-detail,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .roll-detail {
+  color: var(--muted) !important;
+}
+
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-input,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-input {
+  display: flex;
+  gap: 7px;
+  padding: 9px;
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-input input,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-input input {
+  min-width: 0;
+  color: var(--ink) !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  caret-color: var(--user-accent);
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-input input::placeholder,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-input input::placeholder {
+  color: var(--muted) !important;
+  opacity: 1;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-input .btn.primary,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-input .btn.primary {
+  flex: 0 0 auto;
+  color: var(--user-accent-ink) !important;
+  background: var(--user-accent) !important;
+  border-color: var(--user-accent) !important;
+}
+.app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-dock .help,
+.app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-dock .help {
+  color: var(--danger) !important;
+}
+
+@media (max-width: 700px) {
+  .app:not(:has(.atelier-home))[data-theme="atlas"] .stage .chat-dock,
+  .app:not(:has(.atelier-home))[data-theme="ocean"] .stage .chat-dock {
+    width: min(320px, calc(100vw - 20px));
+    max-width: calc(100vw - 20px);
+  }
+  .app:not(:has(.atelier-home))[data-theme="atlas"] .stage .messages,
+  .app:not(:has(.atelier-home))[data-theme="ocean"] .stage .messages {
+    max-height: min(30vh, 250px);
+  }
+}

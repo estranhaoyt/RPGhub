@@ -1,0 +1,109 @@
+/* Ronda 7: correções finais de legibilidade e espaçamento. Carrega por último, por isso só estas regras ajustam o que as camadas anteriores deixaram claro/apertado. */
+
+/* ---------- 1. Botões de perigo (Remover token, Revogar, Eliminar…): legíveis em todos os temas ---------- */
+.app .btn.danger,
+.app button.danger:not(.icon-btn),
+.app .btn.warn {
+  color: color-mix(in srgb, var(--danger, #e5604f) 78%, var(--ink, #fff)) !important;
+  background: color-mix(in srgb, var(--danger, #e5604f) 13%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--danger, #e5604f) 55%, transparent) !important;
+}
+.app .btn.danger:hover:not(:disabled),
+.app button.danger:not(.icon-btn):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger, #e5604f) 24%, transparent) !important;
+  border-color: var(--danger, #e5604f) !important;
+}
+.app .btn.danger:disabled { opacity: 0.5; }
+
+/* ---------- 2. Etiquetas dos menus (Mundo, Segredos): sempre legíveis, mesmo com cores personalizadas ---------- */
+.app:not(:has(.atelier-home))[data-theme] .menu.all .menu-btn { color: color-mix(in srgb, var(--user-secondary, #6fbf73) 55%, var(--ink, #fff)) !important; }
+.app:not(:has(.atelier-home))[data-theme] .menu.gm .menu-btn { color: color-mix(in srgb, var(--gm, #a98bff) 55%, var(--ink, #fff)) !important; }
+
+/* ---------- 3. Consulta rápida: a caixa de pesquisa deixa de ser uma caixa clara com outra escura lá dentro ---------- */
+.app .search-box {
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  background: color-mix(in srgb, var(--ink, #fff) 6%, var(--surface, #151a20)) !important;
+  border: 1px solid var(--line, #333) !important;
+  border-radius: 10px; box-shadow: none !important; color: var(--muted, #9aa4b2);
+}
+.app .search-box:focus-within { border-color: var(--accent, #e0704a) !important; }
+.app .search-box > svg { flex: none; }
+.app .search-box input, .app .search-box input:focus {
+  flex: 1; min-width: 0; padding: 11px 0; border: 0 !important; background: transparent !important; box-shadow: none !important; outline: none; color: var(--ink, #fff) !important;
+}
+
+/* ---------- 4. Listas da campanha (Personagens dos jogadores…): uma só caixa, sem molduras nem margens dentro dela ---------- */
+/* :not(#r7) sobe a especificidade para ganhar às regras de tema com !important. */
+.app:not(#r7) .list-pane { padding: 18px 0 0 !important; overflow: hidden; }
+.app:not(#r7) .list-pane > :not(.items):not(.btn) { margin-left: 18px; margin-right: 18px; }
+.app:not(#r7) .list-pane > input, .app:not(#r7) .list-pane > .search-box { box-sizing: border-box; width: calc(100% - 36px); }
+.app:not(#r7) .list-pane > .btn { margin: 10px 18px 18px; }
+.app:not(#r7) .list-pane ul.items { margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; gap: 0; }
+.app:not(#r7) .list-pane ul.items li { margin: 0; border: 0; background: transparent; }
+.app:not(#r7) .list-pane .item-btn {
+  width: 100%; margin: 0 !important; padding: 12px 18px !important; border: 0 !important; border-radius: 0 !important;
+  border-left: 3px solid transparent !important; background: transparent !important; box-shadow: none !important; text-align: left;
+}
+.app:not(#r7) .list-pane .item-btn:hover { background: color-mix(in srgb, var(--ink, #fff) 7%, transparent) !important; }
+.app:not(#r7) .list-pane .item-btn.active { background: color-mix(in srgb, var(--accent, #e0704a) 14%, transparent) !important; border-left-color: var(--accent, #e0704a) !important; }
+
+/* ---------- 5. Barra do topo: tudo numa só linha, centrado, e o botão Guardar dentro da barra ---------- */
+.app:not(:has(.atelier-home))[data-theme] header.topbar { align-items: center !important; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-right { flex-wrap: nowrap !important; flex: 0 0 auto !important; align-items: center !important; gap: 8px !important; align-self: center; margin-block: 0; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-right > * { align-self: center; margin-block: 0; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-right .state { flex: 0 1 auto !important; max-width: 96px !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-identity, .app:not(:has(.atelier-home))[data-theme] header.topbar .brand { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 1340px) {
+  .app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-right .state { max-width: 22px !important; font-size: 0 !important; }
+  .app:not(:has(.atelier-home))[data-theme] header.topbar .brand-text span { display: none; }
+}
+
+/* ---------- 6. Fundo da mesa limpo: sem os losangos ---------- */
+.stage-map::after { content: none !important; display: none !important; background: none !important; }
+
+/* ---------- 7. Ficha do personagem: cabeçalho, separadores e secções com espaço para respirar ---------- */
+.character { display: flex; flex-direction: column; gap: 14px; }
+.character > * { margin: 0; }
+.character .char-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 6px;
+  padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--ink, #fff) 4%, var(--surface, #151a20));
+}
+.character .char-head h3 { grid-column: 1; font-size: 1.15rem; line-height: 1.2; }
+.character .char-head h3 small { font-size: 0.8rem; font-weight: 600; margin-left: 6px; }
+.character .char-head p { grid-column: 1; margin: 0; font-size: 0.86rem; }
+.character .char-head .chip { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; white-space: nowrap; padding: 6px 12px; }
+@media (max-width: 520px) { .character .char-head { grid-template-columns: 1fr; } .character .char-head .chip { grid-column: 1; grid-row: auto; justify-self: start; } }
+.character .char-tabs { flex-wrap: nowrap; gap: 2px; overflow-x: auto; scrollbar-width: thin; margin: 0 0 2px; }
+.character .char-tabs button { flex: 1 0 auto; white-space: nowrap; padding: 10px 14px; }
+.character fieldset.ro-fields { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.character fieldset.ro-fields > * { margin: 0; }
+.character .resource { padding: 14px 16px; border-radius: 12px; }
+.character .resource + .resource { margin-top: 0; }
+.character .resource-top { margin-bottom: 10px; }
+.character .bar { margin-bottom: 12px; }
+.character .resource-btns { gap: 8px; }
+.character .points { margin: 4px 0 10px; }
+.character section, .character .dock-section { padding-top: 4px; }
+.character h3.subhead { margin: 6px 0 2px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.character .pack-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; padding: 0; list-style: none; }
+.character .pack-list li { margin: 0; }
+.character .sheet-conditions h3, .character .stat-line strong { margin: 0 0 6px; }
+.character .stat-line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--ink, #fff) 5%, transparent); }
+.character .condition-list, .character .ability-list { list-style: none; margin: 8px 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.character .condition, .character .ability { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--ink, #fff) 5%, transparent); border-left: 3px solid var(--accent, #e0704a); }
+.character .condition-head { display: flex; align-items: center; gap: 8px; }
+.character .condition-head .icon-btn { margin-left: auto; }
+.character .condition-text, .character .ability p { margin: 4px 0 0; font-size: 0.86rem; }
+.character .condition-effects { margin: 4px 0 0; font-size: 0.82rem; font-weight: 650; color: var(--accent, #e0704a); }
+.character .resource-base { color: var(--muted); font-weight: 500; }
+.character .condition-add { margin-top: 4px; }
+.character .count { background: color-mix(in srgb, var(--ink, #fff) 14%, transparent) !important; color: var(--ink, #fff) !important; }
+
+/* ---------- 8. Estado «Alterações por guardar» sem cortes e tokens com nomes que não se sobrepõem ---------- */
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-right .state { max-width: 150px !important; }
+@media (max-width: 1500px) { .app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-right .state { max-width: 96px !important; } }
+
+/* ---------- 9. Lista de tokens alinhada (o token selecionado não invade o botão de visibilidade) ---------- */
+.token-list li, .token-list li.on { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.token-list .token-pick { flex: 1; min-width: 0; text-align: left; }
+.token-list li.on .token-pick { border-color: var(--accent, #e0704a) !important; box-shadow: 0 0 0 1px var(--accent, #e0704a); }

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>RPGhub</title>
+<style>
+  :root { color-scheme: dark; --bg:#0c1014; --card:#161c22; --line:#2a333c; --ink:#eef1f4; --muted:#9aa6b2; --accent:#f5b53f; --gm:#a78bfa; --all:#4ade80; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(circle at 30% 10%, var(--glow, #1b2530), var(--bg)); color:var(--ink); font:15px/1.5 system-ui, sans-serif; padding:24px; }
+  main { width:min(760px,100%); }
+  h1 { margin:0 0 4px; font-size:1.7rem; letter-spacing:.02em; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+  .card.host { border-top:3px solid var(--gm); } .card.join { border-top:3px solid var(--all); }
+  h2 { margin:0; font-size:1.15rem; } p { margin:0; color:var(--muted); overflow-wrap:anywhere; }
+  button, input { font:inherit; border-radius:10px; }
+  button { padding:12px 16px; border:0; background:var(--accent); color:var(--accent-ink,#1a1200); font-weight:700; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:default; }
+  input { width:100%; padding:12px; background:var(--bg); border:1px solid var(--line); color:var(--ink); }
+  input:focus, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .err { color:#fca5a5; min-height:1.4em; }
+  .recent { display:flex; flex-direction:column; gap:6px; }
+  .recent button { text-align:left; font-weight:500; background:var(--bg); color:var(--ink); border:1px solid var(--line); overflow-wrap:anywhere; }
+  .tables { display:flex; flex-direction:column; gap:6px; min-height:2.6rem; }
+  .tables .tbl { text-align:left; font-weight:600; background:var(--bg); color:var(--ink); border:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
+  .tables .tbl small { font-weight:400; color:var(--muted); }
+  .tables .tbl.on { border-color:var(--all); box-shadow:0 0 0 1px var(--all) inset; }
+  .small { padding:8px 12px; align-self:flex-start; }
+  .lbl { font-size:.85rem; color:var(--muted); }
+  .codeline { display:flex; gap:8px; } .codeline input { font:700 1.5rem ui-monospace,monospace; letter-spacing:.25em; text-transform:uppercase; text-align:center; }
+  summary { cursor:pointer; color:var(--muted); font-size:.88rem; margin-bottom:6px; }
+  footer { margin-top:16px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center; color:var(--muted); font-size:.85rem; }
+  footer .actions { display:flex; gap:8px; flex-wrap:nowrap; }
+  footer button { white-space:nowrap; }
+  @media (max-width:560px) { footer { grid-template-columns:1fr; } }
+  .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:6px; }
+  select { font:inherit; padding:6px 10px; border-radius:10px; background:var(--card); color:var(--ink); border:1px solid var(--line); }
+  .update { margin:0 0 14px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); display:none; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .update.show { display:flex; } .update.new { border-color:var(--accent); }
+  .update span { color:var(--ink); }
+  .bar { height:6px; border-radius:6px; background:var(--line); overflow:hidden; width:100%; display:none; } .bar i { display:block; height:100%; width:0; background:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="topline"><h1>RPGhub</h1><select id="theme" aria-label="Tema"></select></div>
+  <p class="sub">Uma mesa de RPG local: um abre a mesa, os amigos entram com um código. Sem contas, sem servidores de terceiros.</p>
+  <div class="update" id="update" role="status"><span id="updateText"></span><span><button class="small" id="updateGo" type="button" hidden>Atualizar agora</button> <button class="ghost small" id="updateNotes" type="button" hidden>Ver novidades</button></span><div class="bar" id="bar"><i id="barFill"></i></div></div>
+  <div class="grid">
+    <section class="card host" aria-labelledby="h1">
+      <h2 id="h1">Sou o mestre</h2>
+      <p>Abre as tuas campanhas e sistemas e acolhe os jogadores nesta mesa. Cada jogador recebe de ti um código curto.</p>
+      <button id="host" type="button">Abrir a minha mesa</button>
+    </section>
+    <section class="card join" aria-labelledby="h2">
+      <h2 id="h2">Sou jogador</h2>
+      <p>1. Escolhe a mesa do teu mestre. &nbsp; 2. Escreve o teu código.</p>
+      <div class="tables" id="tables" role="listbox" aria-label="Mesas encontradas"></div>
+      <button class="ghost small" id="search" type="button">Procurar outra vez</button>
+      <details id="manual"><summary>A mesa não aparece? Escrever o endereço</summary>
+        <input id="addr" type="text" autocomplete="off" spellcheck="false" placeholder="192.168.1.20:5177" aria-label="Endereço do mestre">
+      </details>
+      <label class="lbl" for="code">O teu código</label>
+      <div class="codeline">
+        <input id="code" type="text" autofocus autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="K7M2QX" aria-label="O teu código">
+        <button class="ghost" id="paste" type="button">Colar</button>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <button id="join" type="button">Entrar na mesa</button>
+    </section>
+  </div>
+  <footer><span>Na mesma rede a mesa aparece sozinha. Fora dela, usa uma VPN (Tailscale, Radmin) e escreve o endereço.</span><span class="actions"><button class="ghost" id="check" type="button">Procurar atualizações</button> <button class="ghost" id="quit" type="button">Sair</button></span></footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const err = (m) => { $('err').textContent = m || ''; };
+  let chosen = '';
+  $('host').onclick = async () => { $('host').disabled = true; $('host').textContent = 'A abrir…'; await window.rpgStart.host(); };
+
+  const render = (tables) => {
+    const box = $('tables'); box.textContent = '';
+    if (!tables.length) { const p = document.createElement('p'); p.textContent = 'Nenhuma mesa encontrada nesta rede. O mestre já abriu a mesa? Podes escrever o endereço em baixo.'; box.append(p); $('manual').open = true; return; }
+    for (const t of tables) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tbl'; b.setAttribute('role', 'option');
+      const name = document.createElement('span'); name.textContent = t.campaign ? t.campaign : 'Mesa de ' + (t.name || t.host);
+      const meta = document.createElement('small'); meta.textContent = (t.campaign ? 'Mestre: ' + (t.name || t.host) + ' · ' : '') + t.address + (t.sharing ? '' : ' · ainda não aceita jogadores');
+      b.append(name, meta);
+      b.onclick = () => { chosen = t.address; for (const x of box.children) x.classList.remove('on'); b.classList.add('on'); $('code').focus(); };
+      box.append(b);
+      if (tables.length === 1) b.click();
+    }
+  };
+  const search = async () => { $('tables').textContent = 'A procurar mesas na rede…'; $('search').disabled = true; render(await window.rpgStart.discover()); $('search').disabled = false; };
+  $('search').onclick = search;
+
+  const join = async () => {
+    err(''); $('join').disabled = true;
+    const typed = $('addr').value.trim();
+    const r = await window.rpgStart.join(typed || chosen, $('code').value);
+    if (r && r.error) { err(r.error); $('join').disabled = false; }
+  };
+  $('join').onclick = join;
+  $('code').onkeydown = (e) => e.key === 'Enter' && join();
+  $('paste').onclick = async () => { $('code').value = (await window.rpgStart.paste()).trim().toUpperCase(); $('code').focus(); };
+  // Plano B para teclas que a janela não entrega ao campo: o Electron reencaminha-as e escrevem-se aqui (código ou endereço).
+  const put = (el, key) => {
+    if (key === 'Backspace') el.value = el.value.slice(0, -1);
+    else if (key.length === 1 && el.value.length < (el.id === 'code' ? 14 : 80) && (el.id !== 'code' || /^[a-z0-9]$/i.test(key))) el.value += el.id === 'code' ? key.toUpperCase() : key;
+  };
+  let nativeWorks = false;
+  document.addEventListener('input', () => { nativeWorks = true; }, true);
+  window.rpgStart.onKey((key) => setTimeout(() => { if (!nativeWorks) { const el = document.activeElement; if (el && ['code', 'addr'].includes(el.id)) put(el, key); } }, 80));
+  $('quit').onclick = () => window.rpgStart.quit();
+  search();
+
+  // ---- Tema: o mesmo que o programa usa (guardado na pasta de dados), com as mesmas cores dos temas. ----
+  const THEMES = {
+    atlas: ['Atlas', '#e8e2d5', '#fbf7ed', '#b96543', '#203b34', '#1f2b24'],
+    forest: ['Bosque', '#0f1a14', '#172720', '#dcae62', '#82ad91', '#edf3ec'],
+    moonlit: ['Arcano', '#11122a', '#1b1d3a', '#b99cf2', '#91a9dc', '#eeeefb'],
+    ocean: ['Maré', '#dce9e9', '#f5fbfa', '#287e89', '#315b72', '#14262e'],
+    ember: ['Brasa', '#1a1211', '#281b19', '#f0995f', '#bd7770', '#f6ece7'],
+  };
+  const prefs = window.rpgPrefs;
+  const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8 & 255) * 587) + (n & 255) * 114) / 1000; };
+  const mixc = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const HEX = /^#[0-9a-fA-F]{6}$/;
+  const SAFE = /^--d-(bg|surface|surface2|ink|muted|line|accent|accent-ink|gm)$/;
+  const ALIAS = { '--d-bg': '--bg', '--d-surface': '--card', '--d-ink': '--ink', '--d-muted': '--muted', '--d-line': '--line', '--d-accent': '--accent', '--d-accent-ink': '--accent-ink', '--d-gm': '--gm' };
+  let settings = { theme: 'atlas' };
+  try { const raw = prefs && prefs.get('appearance'); if (raw) settings = Object.assign(settings, JSON.parse(raw)); } catch {}
+  if (!THEMES[settings.theme]) settings.theme = 'atlas';
+  const applyTheme = () => {
+    const t = THEMES[settings.theme];
+    const ok = (v, d) => (typeof v === 'string' && HEX.test(v) ? v : d);
+    const bg = ok(settings.background, t[1]), card = ok(settings.surface, t[2]), accent = ok(settings.accent, t[3]), ink = ok(settings.text, t[5]);
+    const root = document.documentElement.style;
+    root.setProperty('--bg', bg); root.setProperty('--card', card); root.setProperty('--accent', accent); root.setProperty('--gm', ok(settings.secondary, t[4]));
+    root.setProperty('--ink', ink); root.setProperty('--muted', mixc(ink, card, 0.38)); root.setProperty('--line', mixc(card, ink, 0.2));
+    root.setProperty('--accent-ink', lum(accent) > 150 ? '#17231c' : '#fffaf1'); root.setProperty('--glow', mixc(bg, card, 0.6));
+    root.setProperty('color-scheme', lum(bg) < 128 ? 'dark' : 'light');
+    // Estilo importado (cores, letra, cantos) — só valores simples; o CSS livre fica para o resto do programa.
+    try {
+      const pack = JSON.parse((prefs && prefs.get('rpgstyle')) || 'null');
+      for (const page of pack ? [pack.global, pack.pages && pack.pages.launcher] : []) {
+        if (!page) continue;
+        for (const [k, v] of Object.entries(page.vars || {})) if (SAFE.test(k) && ALIAS[k] && typeof v === 'string' && /^[#\w(),. %-]{1,40}$/.test(v)) root.setProperty(ALIAS[k], v);
+        if (typeof page.font === 'string' && /^[\w ,"'-]{1,120}$/.test(page.font)) document.body.style.fontFamily = page.font;
+      }
+    } catch {}
+  };
+  const sel = $('theme');
+  for (const [id, t] of Object.entries(THEMES)) { const o = document.createElement('option'); o.value = id; o.textContent = t[0]; sel.append(o); }
+  sel.value = settings.theme;
+  sel.onchange = () => { const t = THEMES[sel.value]; settings = { theme: sel.value, accent: t[3], secondary: t[4] }; if (prefs) prefs.set('appearance', JSON.stringify(settings)); applyTheme(); };
+  applyTheme();
+
+  // ---- Atualizações ----
+  const up = window.rpgUpdate;
+  let found = null, busy = false;
+  const showUp = (text, isNew) => { $('update').className = 'update show' + (isNew ? ' new' : ''); $('updateText').textContent = text; };
+  const doCheck = async (silent) => {
+    if (!up) { if (!silent) showUp('Procurar atualizações só funciona no programa instalado.', false); return; }
+    if (!silent) showUp('A procurar atualizações…', false);
+    const r = await up.check();
+    $('updateGo').hidden = $('updateNotes').hidden = true; found = null;
+    if (r.error) { if (!silent || !r.notConfigured) { if (!silent) showUp(r.error, false); } return; }
+    if (r.available) { found = r; showUp('Há uma versão nova: ' + r.latest + ' (tens a ' + r.current + ').', true); $('updateGo').hidden = !r.asset; $('updateNotes').hidden = false; }
+    else if (!silent) showUp('Já tens a versão mais recente (' + r.current + ').', false);
+  };
+  $('check').onclick = () => doCheck(false);
+  $('updateNotes').onclick = () => up && up.openPage();
+  $('updateGo').onclick = async () => {
+    if (busy || !found) return; busy = true; $('updateGo').disabled = true; $('bar').style.display = 'block';
+    up.onProgress((p) => { $('barFill').style.width = p + '%'; $('updateText').textContent = 'A descarregar ' + found.latest + '… ' + p + '%'; });
+    const r = await up.install(); busy = false; $('updateGo').disabled = false;
+    if (r.error) { $('bar').style.display = 'none'; showUp(r.error, false); }
+    else showUp(r.restarting ? 'Pronto! O programa vai reiniciar com a versão nova.' : 'Descarregado. O ficheiro novo está na pasta aberta; abre-o para usar a versão nova.', true);
+  };
+  doCheck(true);
+</script>
+</body>
+</html>

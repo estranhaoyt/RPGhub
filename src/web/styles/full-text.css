@@ -1,0 +1,21 @@
+/* Todo o texto aparece por completo: nenhum tema pode cortá-lo com reticências. Quebra linha em vez disso. */
+.brand-text strong,
+.topbar-context strong,
+.topbar-leading .back-btn,
+.workspace-path > span,
+.sidebar-context strong,
+.sidebar-link-label,
+.stage .scene-title-copy strong,
+.item-title,
+.scene-tab-label {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  max-width: none !important;
+}
+
+/* Chat: o nome e a hora ficam inteiros; se faltar espaço, a linha do cabeçalho quebra. */
+.msg-head { flex-wrap: wrap; }
+.msg-head strong { overflow-wrap: break-word; word-break: normal; min-width: 0; }
+.msg-time { white-space: nowrap !important; overflow-wrap: normal !important; flex: none; }

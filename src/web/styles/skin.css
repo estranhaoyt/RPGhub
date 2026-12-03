@@ -1,0 +1,54 @@
+/* Ecrã principal e criadores: usam o mesmo tema e as mesmas variáveis (--d-*) que a mesa. */
+.skin-root { display: contents; }
+.skin-root[data-theme] {
+  --bg: var(--d-bg); --surface: var(--d-surface); --surface-2: var(--d-surface2); --surface-3: color-mix(in srgb, var(--d-surface2) 80%, var(--d-ink));
+  --line: var(--d-line); --ink: var(--d-ink); --muted: var(--d-muted); --accent: var(--d-accent); --accent-ink: var(--d-accent-ink);
+  --gm: var(--d-gm); --kind: var(--d-accent); --kind-soft: color-mix(in srgb, var(--d-accent) 16%, var(--d-surface));
+}
+.skin-root[data-theme] .atelier-home, .skin-root[data-theme] .mm-page, .skin-root[data-theme] .mm-editor { background: var(--d-bg); color: var(--d-ink); }
+.skin-root[data-dark] { color-scheme: dark; }
+body:has(.skin-root[data-theme]) { background: var(--d-bg, var(--bg)); }
+.skin-root[data-theme] :is(.atelier-sidebar, .metric, .metrics-strip, .quick-panel, .resume-card, .asset-card, .library-empty, .styles-block, .mm-dialog) {
+  background: var(--d-surface); color: var(--d-ink); border-color: var(--d-line);
+}
+.skin-root[data-theme] :is(h1, h2, h3, strong, .asset-title, .resume-content h2) { color: var(--d-ink); }
+.skin-root[data-theme] :is(small, .help, .welcome-copy, .asset-subtitle, .section-kicker, .overline, .breadcrumb, .topline-date, .sidebar-label) { color: var(--d-muted); }
+.skin-root[data-theme] :is(.btn, .button-outline, input, select, textarea) { background: var(--d-surface2); color: var(--d-ink); border-color: var(--d-line); }
+.skin-root[data-theme] :is(.button-solid, .btn.primary, .resume-button) { background: var(--d-accent); color: var(--d-accent-ink); border-color: var(--d-accent); }
+.skin-root[data-theme] .atelier-nav-item { color: var(--d-muted); }
+.skin-root[data-theme] .atelier-nav-item:hover, .skin-root[data-theme] .atelier-nav-item.selected { background: var(--d-surface2); color: var(--d-ink); }
+.skin-root[data-theme] .atelier-brand strong { color: var(--d-ink); }
+.skin-root[data-theme] .resume-illustration { background: var(--d-surface2); }
+.theme-quick { margin-right: 12px; padding: 4px 8px; border-radius: 8px; }
+
+/* Separador Estilos */
+.styles-page { display: grid; gap: 18px; padding-bottom: 32px; }
+.styles-head h1 { margin: 2px 0 6px; font-size: 2rem; }
+.styles-block { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--surface); display: grid; gap: 12px; }
+.styles-block h2 { margin: 0; font-size: 1.05rem; }
+.styles-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.styles-theme { text-align: left; display: grid; gap: 4px; padding: 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.styles-theme.selected { border-color: var(--accent); }
+.styles-theme small { color: var(--muted); }
+.styles-swatch { display: flex; gap: 6px; align-items: center; height: 44px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); }
+.styles-swatch i { width: 26px; height: 26px; border-radius: 50%; display: block; }
+.styles-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.styles-row .field { min-width: 180px; }
+.styles-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.styles-tabs button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.styles-tabs button.selected { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.styles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 16px; }
+.styles-color { display: flex; align-items: center; gap: 8px; }
+.styles-color > span { flex: 1; }
+.styles-color input[type='color'] { width: 40px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 6px; }
+.styles-css textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.skin-root[data-theme] :is(.atelier-main, .atelier-topline, .welcome-block, .library-heading, .atelier-footer, .styles-page) { background: transparent; color: var(--d-ink); }
+.skin-root[data-theme] .atelier-main { background: var(--d-bg); }
+.skin-root[data-theme] :is(.text-action, .button-link, .library-jump a, .breadcrumb strong) { color: var(--d-accent); }
+.skin-root[data-theme] :is(.styles-head h1, .welcome-block h1, .library-heading h2) { color: var(--d-ink); }
+.skin-root[data-theme] :is(.asset-flag, .metric-icon, .quick-icon) { background: var(--d-surface2); color: var(--d-ink); }
+.skin-root[data-theme] .atelier-sidebar { background: color-mix(in srgb, var(--d-bg) 70%, black); }
+.skin-root[data-theme] .welcome-block h1 em { color: var(--d-accent); }
+.skin-root[data-theme] .atelier-alert { background: color-mix(in srgb, var(--d-accent) 14%, var(--d-surface)); color: var(--d-ink); }
+.update-box { display: grid; gap: 6px; margin: 6px 0; }
+.update-box small { color: var(--muted); }
