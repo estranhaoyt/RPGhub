@@ -1,0 +1,54 @@
+/* Temas escuros refeitos: uma paleta curta e coerente por tema, aplicada às superfícies da mesa e das páginas.
+   Os temas claros (Atlas, Maré) ficam como estão. */
+.app[data-theme='forest'], .app[data-theme='moonlit'], .app[data-theme='ember'] { color-scheme: dark; }
+.app[data-theme='forest'] { --d-bg: #0f1a14; --d-surface: #172720; --d-surface2: #1f352b; --d-ink: #edf3ec; --d-muted: #a7b9ac; --d-line: #2f493b; --d-accent: #dcae62; --d-accent-ink: #1d1503; --d-gm: #b9a2f0; }
+.app[data-theme='moonlit'] { --d-bg: #11122a; --d-surface: #1b1d3a; --d-surface2: #25284c; --d-ink: #eeeefb; --d-muted: #aeb1d6; --d-line: #373b66; --d-accent: #b99cf2; --d-accent-ink: #18102c; --d-gm: #f1b8d8; }
+.app[data-theme='ember'] { --d-bg: #1a1211; --d-surface: #281b19; --d-surface2: #362522; --d-ink: #f6ece7; --d-muted: #c7aea6; --d-line: #503733; --d-accent: #f0995f; --d-accent-ink: #2a1203; --d-gm: #e8b2c8; }
+
+.app:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']):not(:has(.atelier-home)) {
+  background: var(--d-bg); color: var(--d-ink);
+  --accent: var(--d-accent); --bg: var(--d-bg); --surface: var(--d-surface); --surface-2: var(--d-surface2); --surface-3: var(--d-surface2); --ink: var(--d-ink); --muted: var(--d-muted); --line: var(--d-line); --gm: var(--d-gm);
+}
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']):not(:has(.atelier-home)) :is(.topbar, .menus, .page-head, .page-scroll, .app-body) { background: var(--d-surface); color: var(--d-ink); border-color: var(--d-line); box-shadow: none; }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']):not(:has(.atelier-home)) .page-scroll { background: var(--d-bg); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']):not(:has(.atelier-home)) :is(.menu-btn, .brand-text strong, .topbar-context strong, .back-btn, .state, .online-count, .crumbs h1) { color: var(--d-ink); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']):not(:has(.atelier-home)) :is(.brand-text span, .topbar-context small, .help, .muted) { color: var(--d-muted); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']):not(:has(.atelier-home)) :is(.dropdown, .theme-popover, .ctx-menu, .search-results) { background: var(--d-surface2); color: var(--d-ink); border: 1px solid var(--d-line); }
+
+/* Mesa: todos os painéis flutuantes com o mesmo vidro escuro, texto claro e contraste garantido. */
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage :is(.panel-surface, .chat-dock, .dice-tray, .roster, .scene-bar, .tool-group, .map-tools, .scene-title, .gm-panel, .gm-rail, .char-dock, .dice-open) { background: color-mix(in srgb, var(--d-surface) 94%, transparent); color: var(--d-ink); border: 1px solid var(--d-line); box-shadow: 0 10px 30px rgb(0 0 0 / 0.45); backdrop-filter: blur(10px); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage :is(h2, h3, strong, label, span, p, li, summary) { color: inherit; }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage :is(.muted, .help, small, .msg-time) { color: var(--d-muted); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage :is(.btn, input, select, textarea, .tool-btn, .rail-btn, .icon-btn) { background: var(--d-surface2); color: var(--d-ink); border: 1px solid var(--d-line); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage :is(.btn.primary, .tool-btn.on, .rail-btn.on) { background: var(--d-accent); color: var(--d-accent-ink); border-color: var(--d-accent); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .chip { background: color-mix(in srgb, var(--d-gm) 22%, var(--d-surface)); color: var(--d-ink); border: 1px solid color-mix(in srgb, var(--d-gm) 55%, transparent); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .msg { background: var(--d-surface2); border: 1px solid var(--d-line); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .msg.roll .roll-total { color: var(--d-accent); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .msg.notice, :is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .msg.whisper { border-left: 3px solid var(--d-gm); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .token-name { fill: var(--d-ink); paint-order: stroke; stroke: rgb(0 0 0 / 0.75); stroke-width: 3px; }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .map-board { fill: var(--d-surface); stroke: var(--d-line); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .map-grid { stroke: color-mix(in srgb, var(--d-ink) 16%, transparent); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .avatar { background: var(--d-accent); color: var(--d-accent-ink); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) :is(.fieldset.list, fieldset.list, .detail, .list-pane) { background: var(--d-surface); border-color: var(--d-line); color: var(--d-ink); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) :is(.item-btn) { background: var(--d-surface2); color: var(--d-ink); border-color: var(--d-line); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) :is(.page input, .page select, .page textarea) { background: var(--d-bg); color: var(--d-ink); border-color: var(--d-line); }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .chip, :is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .msg .chip { background: color-mix(in srgb, var(--d-gm) 24%, var(--d-surface)) !important; color: var(--d-ink) !important; }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .chat-input .btn.primary:disabled { background: var(--d-surface2); color: var(--d-muted); }
+
+/* ---- Barra superior numa só linha: identidade · menus · ações ---- */
+.app:not(:has(.atelier-home))[data-theme] header.topbar { display: flex !important; flex-wrap: nowrap; flex-direction: row !important; border-radius: 0 !important; align-items: center; height: 60px !important; min-height: 60px; padding: 0 18px !important; gap: 14px !important; overflow: visible; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar > .topbar-main, .app:not(:has(.atelier-home))[data-theme] header.topbar > .topbar-navigation { display: contents !important; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-identity { order: 1; flex: none; min-width: 0; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar > .topbar-navigation .menus { order: 2; flex: 1 1 auto; min-width: 0; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-right { order: 3; flex: none; margin-left: auto; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-navigation-note { display: none !important; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-context span { display: none; }
+@media (max-width: 1100px) { .app:not(:has(.atelier-home))[data-theme] header.topbar .brand-text span, .app:not(:has(.atelier-home))[data-theme] header.topbar .topbar-context { display: none; } .app:not(:has(.atelier-home))[data-theme] header.topbar .menu-btn span { font-size: .82rem; } }
+@media (max-width: 860px) { .app:not(:has(.atelier-home))[data-theme] header.topbar { flex-wrap: wrap; height: auto !important; padding: 8px 12px !important; } .app:not(:has(.atelier-home))[data-theme] header.topbar > .topbar-navigation .menus { order: 4; flex: 1 1 100%; overflow-x: auto; } }
+
+.app:not(:has(.atelier-home))[data-theme] header.topbar > .topbar-navigation { display: contents !important; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar > .topbar-main { display: contents !important; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar > .topbar-main > .topbar-identity { flex: 0 1 300px; min-width: 210px; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .brand-text strong { overflow-wrap: break-word !important; word-break: normal; }
+.app:not(:has(.atelier-home))[data-theme] header.topbar .brand { min-width: 0; }
+:is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .chat-dock header, :is([data-theme='forest'], [data-theme='moonlit'], [data-theme='ember'], [data-skin='tokens']) .stage .chat-dock button.chat-head { background: var(--d-surface2) !important; }
