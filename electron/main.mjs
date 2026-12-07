@@ -5,8 +5,9 @@
 import { parseAddress, parseShortCode } from './code.mjs';
 import { announce, discover } from './discovery.mjs';
 import { isGithubUrl, parseRepo, summarizeRelease } from './updater.mjs';
+import { iconName } from './seasons.mjs';
 import { spawn } from 'node:child_process';
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, shell } from 'electron';
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeImage, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +34,7 @@ function writeSettings(patch) {
 }
 
 // Preferências visuais guardadas na pasta de dados do programa: sobrevivem a reiniciar e a mudar de porta/endereço.
-const PREF_KEYS = new Set(['appearance', 'styles', 'rpgstyle']);
+const PREF_KEYS = new Set(['appearance', 'styles', 'rpgstyle', 'stylepacks']);
 const prefsFile = () => path.join(app.getPath('userData'), 'prefs.json');
 function readPrefs() {
   try {
@@ -165,6 +166,26 @@ if (!app.requestSingleInstanceLock()) {
   });
 }
 
+// Ícone da barra de tarefas: muda com a época do ano (Natal, Páscoa, S. João…). Definição "icone" em settings.json:
+// "auto" (por omissão), "padrao" (nunca muda) ou o nome de uma época para a forçar (ex.: "halloween").
+const iconsDir = path.join(here, 'icons');
+let currentIcon = null;
+function seasonIcon() {
+  const file = path.join(iconsDir, `${iconName(readSettings().icone)}.png`);
+  const img = nativeImage.createFromPath(fs.existsSync(file) ? file : path.join(iconsDir, 'padrao.png'));
+  return img.isEmpty() ? undefined : img;
+}
+function applyIcon(w) {
+  const img = currentIcon ?? (currentIcon = seasonIcon());
+  if (img && w && !w.isDestroyed()) w.setIcon(img);
+}
+function refreshIcon() {
+  currentIcon = seasonIcon();
+  for (const w of BrowserWindow.getAllWindows()) applyIcon(w);
+}
+// Vira o ícone à meia-noite sem precisar de reiniciar (verifica de hora a hora).
+setInterval(refreshIcon, 60 * 60 * 1000).unref();
+
 function createStartWindow() {
   startWin = new BrowserWindow({
     width: 920,
@@ -172,6 +193,7 @@ function createStartWindow() {
     resizable: true,
     backgroundColor: '#0c1014',
     title: 'RPGhub',
+    icon: seasonIcon(),
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(here, 'start-preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });
@@ -218,6 +240,7 @@ function createWindow(url, preloadFile) {
     minHeight: 600,
     backgroundColor: '#0c1014',
     title: 'RPGhub',
+    icon: seasonIcon(),
     show: false,
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(here, preloadFile), contextIsolation: true, nodeIntegration: false, sandbox: true },

@@ -146,3 +146,48 @@ export function readStylePack(): StylePack | null {
 export function writeStylePack(pack: StylePack): void {
   try { prefSet('rpgstyle', serializeStylePack(pack)); } catch { /* fica só nesta sessão */ }
 }
+
+// ---- Biblioteca de estilos guardados com nome ----
+export interface SavedPack { id: string; name: string; pack: StylePack }
+export const MAX_SAVED_PACKS = 20;
+const LIBRARY_KEY = 'stylepacks';
+const MAX_LIBRARY_BYTES = 560_000;
+
+/** Lê a lista de estilos guardados; cada um passa outra vez pela limpeza, por isso nada de fora do formato entra. */
+export function parsePackLibrary(raw: string | null): SavedPack[] {
+  if (!raw) return [];
+  try {
+    const list: unknown = JSON.parse(raw);
+    if (!Array.isArray(list)) return [];
+    const out: SavedPack[] = [];
+    for (const item of list) {
+      if (!item || typeof item !== 'object') continue;
+      const { id, name, pack } = item as { id?: unknown; name?: unknown; pack?: unknown };
+      const clean = parseStylePack(JSON.stringify(pack));
+      if (typeof id !== 'string' || !id || typeof name !== 'string' || !name.trim() || !clean) continue;
+      out.push({ id: id.slice(0, 40), name: name.trim().slice(0, 60), pack: clean });
+      if (out.length >= MAX_SAVED_PACKS) break;
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+export const readPackLibrary = (): SavedPack[] => parsePackLibrary(prefGet(LIBRARY_KEY));
+
+/** Guarda a lista. Devolve false se não couber (muitos estilos com muito CSS). */
+export function writePackLibrary(list: SavedPack[]): boolean {
+  const text = JSON.stringify(list.slice(0, MAX_SAVED_PACKS));
+  if (text.length > MAX_LIBRARY_BYTES) return false;
+  prefSet(LIBRARY_KEY, text);
+  return true;
+}
+
+/** Junta um estilo à lista: o mesmo nome (sem contar maiúsculas) substitui o anterior. */
+export function addToLibrary(list: SavedPack[], name: string, pack: StylePack, id = `sp_${Date.now().toString(36)}`): SavedPack[] {
+  const clean = name.trim().slice(0, 60);
+  const key = clean.toLowerCase();
+  const rest = list.filter((s) => s.name.toLowerCase() !== key);
+  return [...rest, { id, name: clean, pack: { ...pack, name: clean } }].slice(-MAX_SAVED_PACKS);
+}

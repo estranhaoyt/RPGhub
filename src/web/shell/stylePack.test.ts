@@ -24,3 +24,22 @@ describe('estilos', () => {
     expect(buildStyleCss(EMPTY_PACK)).toBe('');
   });
 });
+
+import { addToLibrary, parsePackLibrary } from './stylePack';
+describe('estilos guardados com nome', () => {
+  it('guarda, substitui pelo mesmo nome e relê limpo', () => {
+    let list = addToLibrary([], 'Taberna', { ...EMPTY_PACK, global: { vars: { '--d-bg': '#101010' } } }, 'a');
+    list = addToLibrary(list, 'taberna', { ...EMPTY_PACK, global: { vars: { '--d-bg': '#202020' } } }, 'b');
+    list = addToLibrary(list, 'Floresta', EMPTY_PACK, 'c');
+    expect(list.map((s) => s.name)).toEqual(['taberna', 'Floresta']);
+    const back = parsePackLibrary(JSON.stringify(list));
+    expect(back).toHaveLength(2);
+    expect(back[0]!.pack.name).toBe('taberna');
+    expect(back[0]!.pack.global.vars['--d-bg']).toBe('#202020');
+  });
+  it('ignora lixo', () => {
+    expect(parsePackLibrary(null)).toEqual([]);
+    expect(parsePackLibrary('{')).toEqual([]);
+    expect(parsePackLibrary(JSON.stringify([{ id: 'x', name: 'a', pack: { kind: 'outro' } }, 5]))).toEqual([]);
+  });
+});

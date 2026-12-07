@@ -17,7 +17,11 @@ jobs:
       - run: npm test
       - name: Pôr a versão da etiqueta no package.json
         shell: bash
-        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          # aceita v1.0 ou v2 e completa para 1.0.0 / 2.0.0
+          while [ "$(echo "$V" | tr -cd . | wc -c)" -lt 2 ]; do V="$V.0"; done
+          npm version "$V" --no-git-tag-version --allow-same-version
       - run: npm run build
       - run: npx electron-builder --win portable --x64 --publish never
       - uses: softprops/action-gh-release@v2
